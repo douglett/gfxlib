@@ -25,7 +25,7 @@ struct Container : Paintable {
 	}
 	
 	virtual void paint(int xoff, int yoff) {
-		sort(children.begin(), children.end(), zcompare);
+		stable_sort(children.begin(), children.end(), zcompare);
 		for (auto &c : children)
 			c->paint(xoff + x, yoff + y);
 	}
